@@ -1,0 +1,15 @@
+# Generated package files
+/dist/
+*.plasmoid
+
+# Local and editor files
+.DS_Store
+.idea/
+.vscode/
+*~
+*.swp
+__pycache__/
+*.py[cod]
+node_modules/
+.coverage
+.pytest_cache/

@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPlugin": {
+    "Id": "com.quietpaper.prayertimes",
+    "Name": "Plasma Prayer Times",
+    "Description": "Minimal prayer times plasmoid for KDE Plasma 6, with countdowns and Hijri dates",
+    "Icon": "weather-clear-night",
+    "Category": "Date and Time",
+    "Version": "1.2.5",
+    "License": "MIT"
+  }
+}

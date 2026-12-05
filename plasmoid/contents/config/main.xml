@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name="" />
+  <group name="General">
+    <entry name="locationMode" type="String"><default>coordinates</default></entry>
+    <entry name="city" type="String"><default>Cairo</default></entry>
+    <entry name="country" type="String"><default>Egypt</default></entry>
+    <entry name="state" type="String"><default></default></entry>
+    <entry name="latitude" type="String"><default>29.9711838</default></entry>
+    <entry name="longitude" type="String"><default>31.2752086</default></entry>
+    <entry name="method" type="String"><default>auto</default></entry>
+    <entry name="school" type="Int"><default>0</default></entry>
+    <entry name="midnightMode" type="Int"><default>1</default></entry>
+    <entry name="hijriOffsetDays" type="Int"><default>0</default></entry>
+    <entry name="beforeMinutes" type="Int"><default>30</default></entry>
+    <entry name="afterMinutes" type="Int"><default>30</default></entry>
+    <entry name="use24Hour" type="Bool"><default>false</default></entry>
+  </group>
+</kcfg>

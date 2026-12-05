@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run event-logic tests
+        run: node --test tests/*.test.mjs
+      - name: Run package validation
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Build plasmoid
+        run: python3 scripts/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plasma-prayer-times-plasmoid
+          path: dist/*.plasmoid
+          if-no-files-found: error
