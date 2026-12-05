@@ -84,23 +84,21 @@ The widget fetches nearby days from AlAdhan. Its cache is **in memory** and refr
 
 No API key is needed. The selected coordinates or city/country are sent to AlAdhan to calculate prayer times; no account or personal data is required by the plasmoid itself.
 
-## Publish as a GitHub repository
+## CI builds and GitHub releases
 
-In this folder:
+A normal **commit/push is not a public release**. The included GitHub Actions workflows work as follows:
 
-```bash
-git init -b main
-git add .
-git commit -m "Initial commit: Plasma Prayer Times v1.2.5"
-```
+- **Every push and pull request:** [CI](.github/workflows/ci.yml) runs tests, builds `dist/plasma-prayer-times-v<version>.plasmoid`, and uploads it as a downloadable **Actions artifact** (subject to GitHub's artifact retention settings).
+- **Pushing a version tag (`v*`):** [Release](.github/workflows/release.yml) verifies the tag matches `KPlugin.Version` in `plasmoid/metadata.json`, runs tests, builds the package, and publishes a **GitHub Release** with the `.plasmoid` attached for users to download.
 
-If you use GitHub CLI and are already signed in:
+To publish **v1.2.5** from a repository already connected to GitHub:
 
 ```bash
-gh repo create plasma-prayer-times --public --source=. --remote=origin --push
+git tag v1.2.5
+git push origin v1.2.5
 ```
 
-Or create an empty repository on GitHub, then use `git remote add origin <YOUR_REPOSITORY_URL>` and `git push -u origin main`. The build output (`dist/`) is ignored by git; a `.plasmoid` can be attached to a GitHub Release. The included CI workflow tests and builds on each push and pull request, and tagged releases (`v*`) can publish the `.plasmoid` as a release asset automatically.
+For later releases, first update `KPlugin.Version` in `plasmoid/metadata.json` and create the matching tag (such as `v1.2.6`). GitHub Actions must be enabled for the repository. The generated `dist/` directory is intentionally not committed.
 
 ## Project layout
 
